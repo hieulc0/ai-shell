@@ -30,7 +30,8 @@ def _extract_command(response: str) -> str:
             cmd_lines.append(line)
     if cmd_lines:
         return "\n".join(cmd_lines).strip()
-    return lines[0].strip() if lines else ""
+    first = lines[0].strip() if lines else ""
+    return first.strip("`")
 
 
 def _is_blocked(cmd: str) -> bool:
