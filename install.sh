@@ -9,7 +9,7 @@ BIN_PATH="/usr/local/bin/ai"
 echo "Installing ai-shell..."
 
 sudo mkdir -p "$LIB_DIR"
-sudo cp -r "$SCRIPT_DIR/ai_shell/." "$LIB_DIR/"
+sudo cp -r "$SCRIPT_DIR/ai_shell" "$LIB_DIR/"
 
 if [ -f "$SCRIPT_DIR/.env" ]; then
     sudo cp "$SCRIPT_DIR/.env" "$LIB_DIR/.env"
@@ -21,7 +21,7 @@ sudo "$VENV_DIR/bin/pip" install -r "$SCRIPT_DIR/requirements.txt" --quiet
 
 sudo tee "$BIN_PATH" > /dev/null <<EOF
 #!/usr/bin/env bash
-exec "$VENV_DIR/bin/python3" "$LIB_DIR/main.py" "\$@"
+exec "$VENV_DIR/bin/python3" "$LIB_DIR/ai_shell/main.py" "\$@"
 EOF
 
 sudo chmod +x "$BIN_PATH"
